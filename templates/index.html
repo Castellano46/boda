@@ -3,78 +3,144 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#211d1a">
     <title>Ignacio y Lucía | Nuestra Boda</title>
 
     <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600&family=Great+Vibes&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Libraries -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <style>
-        .phone-link {
-            text-decoration: none;
-            color: inherit;
-            font-weight: normal;
-        }
-
-        .phone-link:hover {
-            color: var(--color-accent);
-            text-decoration: underline;
-        }
-
-        .carousel-item {
-            cursor: pointer;
-        }
-    </style>
 </head>
 
-<body>
+<body class="curtain-open">
+    <!-- Subtle Paper Grain Texture -->
+    <div class="paper-grain" aria-hidden="true"></div>
 
-    <!-- Navegación -->
-    <div class="nav-container">
-        <nav>
-            <div class="logo">I & L</div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
+    <!-- ==================================================================
+         Pantalla de Bienvenida / Sobre de Invitación
+         ================================================================== -->
+    <div id="welcomeCurtain" class="welcome-curtain" role="dialog" aria-modal="true" aria-labelledby="curtainTitle">
+        <div class="curtain-frame">
+            <!-- Botanical SVG Flourish -->
+            <svg class="curtain-botanical" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <path d="M12 28C40 28 64 14 90 22C116 14 140 28 168 28" stroke="currentColor" stroke-width="1.1"
+                    stroke-linecap="round" />
+                <path d="M90 22C84 12 75 7 66 9C71 17 80 21 90 22Z" stroke="currentColor" stroke-width="1" />
+                <path d="M90 22C96 12 105 7 114 9C109 17 100 21 90 22Z" stroke="currentColor" stroke-width="1" />
+                <path d="M52 24C47 16 39 14 33 17C38 22 45 25 52 24Z" stroke="currentColor" stroke-width="1" />
+                <path d="M128 24C133 16 141 14 147 17C142 22 135 25 128 24Z" stroke="currentColor" stroke-width="1" />
+                <circle cx="90" cy="34" r="2.2" fill="currentColor" />
+            </svg>
+
+            <p class="curtain-eyebrow">Invitación Digital</p>
+
+            <div class="wax-seal" aria-hidden="true">
+                <span class="wax-seal-monogram">I &amp; L</span>
+            </div>
+
+            <h2 id="curtainTitle" class="curtain-title">Ignacio <span>&amp;</span> Lucía</h2>
+            <p class="curtain-subtitle">Tenemos el honor de invitarte a celebrar el día más especial de nuestras vidas.</p>
+
+            <div class="curtain-date-badge">
+                <span>9 · Octubre · 2027</span>
+            </div>
+
+            <div class="curtain-actions">
+                <button type="button" id="openInvitationBtn" class="btn-open-invitation">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span>Abrir Invitación</span>
+                </button>
+                <button type="button" id="enterSilentBtn" class="btn-enter-silent">
+                    <i class="fas fa-volume-mute"></i>
+                    <span>Entrar sin música</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================================================================
+         Navegación
+         ================================================================== -->
+    <div class="nav-container" id="mainNav">
+        <nav aria-label="Navegación principal">
+            <a href="#hero" class="logo">
+                <span class="logo-crest" aria-hidden="true">I&amp;L</span>
+                <span>Ignacio &amp; Lucía</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Abrir menú"
+                aria-expanded="false" aria-controls="navLinks">
                 <i class="fas fa-bars"></i>
             </button>
+
             <ul class="nav-links" id="navLinks">
-                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#hero" class="active-link">Inicio</a></li>
                 <li><a href="#our-story">Nuestra Historia</a></li>
                 <li><a href="#wedding-details">Detalles</a></li>
                 <li><a href="#guestbook">Libro de Firmas</a></li>
             </ul>
         </nav>
+        <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
 
-    <!-- Header / Hero (Parallax) -->
+    <!-- ==================================================================
+         Header / Hero (Parallax + Partículas Doradas)
+         ================================================================== -->
     <header id="hero">
         <div class="hero-bg" id="heroBg"></div>
         <div class="hero-overlay"></div>
+        <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
 
-        <div class="header-content" data-aos="fade-up" data-aos-duration="1500">
+        <div class="header-content" data-aos="fade-up" data-aos-duration="1200">
+            <div class="hero-eyebrow">Nos Casamos</div>
             <h1 class="couple-names">
-                Ignacio <span>&</span> Lucía
+                Ignacio <span>&amp;</span> Lucía
             </h1>
             <p class="wedding-date">9 de Octubre, 2027</p>
+            <p class="hero-location">
+                <i class="fas fa-map-marker-alt me-1" style="color: var(--color-accent-light);"></i>
+                Salones María Luisa · Torredonjimeno
+            </p>
+            <div class="hero-cta-row">
+                <a href="#wedding-details" class="hero-cta-btn hero-cta-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Detalles y Asistencia</span>
+                </a>
+                <a href="#guestbook" class="hero-cta-btn hero-cta-secondary">
+                    <i class="fas fa-feather-alt"></i>
+                    <span>Firmar Libro</span>
+                </a>
+            </div>
         </div>
 
-        <a href="#countdown" class="scroll-indicator">
+        <a href="#countdown" class="scroll-indicator" aria-label="Bajar a la cuenta regresiva">
+            <span>Descubre más</span>
             <i class="fas fa-chevron-down"></i>
         </a>
     </header>
 
-    <!-- Cuenta Regresiva -->
+    <!-- ==================================================================
+         Cuenta Regresiva
+         ================================================================== -->
     <section id="countdown">
-        <div data-aos="fade-up">
-            <h2 class="section-title">Solo faltan...</h2>
+        <div class="countdown-panel" data-aos="fade-up">
+            <div class="section-header" style="margin-bottom: 2.5rem;">
+                <span class="section-kicker">La Cuenta Atrás</span>
+                <h2 class="section-title">Solo faltan...</h2>
+            </div>
+
             <div class="countdown-container">
                 <div class="countdown-item">
                     <span class="countdown-number" id="days">00</span>
@@ -93,182 +159,260 @@
                     <span class="countdown-label">Seg</span>
                 </div>
             </div>
+
+            <p class="countdown-quote">“Cada instante nos acerca a nuestro gran día junto a quienes más queremos.”</p>
         </div>
     </section>
 
-    <!-- Nuestra Historia -->
+    <!-- ==================================================================
+         Nuestra Historia
+         ================================================================== -->
     <section id="our-story">
-        <h2 class="section-title" data-aos="fade-up">Nuestra Historia</h2>
-
-        <!-- Part 1: The Beginning -->
-        <div class="story-block" data-aos="fade-right">
-            <div class="story-text">
-                <h3>Un Encuentro Inesperado</h3>
-                <p>Hace ya algunos años, en vísperas del Carnaval, el destino nos cruzó de manera inesperada. Sin
-                    buscarlo, sin planearlo, nos encontramos y descubrimos en el otro aquello que nunca imaginamos:
-                    nuestro refugio.</p>
-                <p>Lo que empezó como una simple conversación y encuentros casuales, pronto se transformó en una
-                    conexión profunda y única, capaz de cambiar para siempre el rumbo de nuestras vidas.</p>
-            </div>
-            <div class="story-image-wrap">
-                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-                    alt="Pareja">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-kicker">Nuestro Camino Juntos</span>
+            <h2 class="section-title">Nuestra Historia</h2>
+            <p class="section-subtitle">De un cruce inesperado al comienzo de nuestra vida para siempre.</p>
+            <div class="ornament-divider" aria-hidden="true">
+                <i class="fas fa-spa" style="font-size: 0.9rem;"></i>
             </div>
         </div>
 
-        <!-- Part 2: The Proposal -->
-        <div class="story-block reversed" data-aos="fade-left">
-            <div class="story-text">
-                <h3>La Promesa</h3>
-                <p>Tras 8 años y medio de compartir sueños, risas y aventuras, Ignacio me sorprendió. En un viaje
-                    inolvidable a Almuñécar, frente al mar y bajo la magia de un atardecer que parecía escrito para
-                    nosotros, hizo la pregunta.</p>
-                <p>Fue, sin duda, el instante más mágico de nuestra historia. Y hoy, con la misma ilusión, queremos
-                    compartir nuestra felicidad con todos ustedes.</p>
+        <div class="story-timeline">
+            <!-- Part 1: The Beginning -->
+            <div class="story-block" data-aos="fade-up">
+                <span class="story-node" aria-hidden="true"></span>
+                <div class="story-text">
+                    <span class="story-chapter">Capítulo I · El Comienzo</span>
+                    <h3>Un Encuentro Inesperado</h3>
+                    <p>Hace ya algunos años, en vísperas del Carnaval, el destino nos cruzó de manera inesperada. Sin
+                        buscarlo, sin planearlo, nos encontramos y descubrimos en el otro aquello que nunca imaginamos:
+                        nuestro refugio.</p>
+                    <p>Lo que empezó como una simple conversación y encuentros casuales, pronto se transformó en una
+                        conexión profunda y única, capaz de cambiar para siempre el rumbo de nuestras vidas.</p>
+                </div>
+                <div class="story-image-wrap">
+                    <div class="story-image-frame">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                            alt="Pareja" loading="lazy">
+                    </div>
+                </div>
             </div>
-            <div class="story-image-wrap">
-                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-                    alt="Anillo Compromiso">
+
+            <!-- Part 2: The Proposal -->
+            <div class="story-block reversed" data-aos="fade-up">
+                <span class="story-node" aria-hidden="true"></span>
+                <div class="story-text">
+                    <span class="story-chapter">Capítulo II · Almuñécar</span>
+                    <h3>La Promesa</h3>
+                    <p>Tras 8 años y medio de compartir sueños, risas y aventuras, Ignacio me sorprendió. En un viaje
+                        inolvidable a Almuñécar, frente al mar y bajo la magia de un atardecer que parecía escrito para
+                        nosotros, hizo la pregunta.</p>
+                    <p>Fue, sin duda, el instante más mágico de nuestra historia. Y hoy, con la misma ilusión, queremos
+                        compartir nuestra felicidad con todos ustedes.</p>
+                </div>
+                <div class="story-image-wrap">
+                    <div class="story-image-frame">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                            alt="Anillo Compromiso" loading="lazy">
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- Gallery Carousel -->
-        <div class="row mt-5" data-aos="zoom-in">
-            <div class="col-md-8 mx-auto">
-                <div id="storyCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="gallery-showcase" data-aos="zoom-in-up">
+            <div class="gallery-header-mini">
+                <span class="section-kicker">Instantes</span>
+                <h3>Nuestros Recuerdos</h3>
+            </div>
+
+            <div class="gallery-frame">
+                <div id="storyCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="0" class="active"
+                            aria-current="true" aria-label="Foto 1"></button>
+                        <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="1"
+                            aria-label="Foto 2"></button>
+                    </div>
                     <div class="carousel-inner">
                         <div class="carousel-item active" onclick="openLightbox(this)">
                             <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
                                 class="d-block w-100" alt="Foto">
-                            <div class="carousel-caption d-none d-md-block">
-                                <span class="badge bg-dark bg-opacity-50"><i class="fas fa-expand"></i> Ver pantalla
-                                    completa</span>
-                            </div>
+                            <span class="carousel-overlay-pill">
+                                <i class="fas fa-expand-alt"></i> Ver pantalla completa
+                            </span>
                         </div>
                         <div class="carousel-item" onclick="openLightbox(this)">
                             <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
                                 class="d-block w-100" alt="Foto">
-                            <div class="carousel-caption d-none d-md-block">
-                                <span class="badge bg-dark bg-opacity-50"><i class="fas fa-expand"></i> Ver pantalla
-                                    completa</span>
-                            </div>
+                            <span class="carousel-overlay-pill">
+                                <i class="fas fa-expand-alt"></i> Ver pantalla completa
+                            </span>
                         </div>
                     </div>
                     <button class="carousel-control-prev" type="button" data-bs-target="#storyCarousel"
-                        data-bs-slide="prev">
+                        data-bs-slide="prev" aria-label="Imagen anterior">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     </button>
                     <button class="carousel-control-next" type="button" data-bs-target="#storyCarousel"
-                        data-bs-slide="next">
+                        data-bs-slide="next" aria-label="Imagen siguiente">
                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     </button>
                 </div>
-                <p class="text-center mt-2 text-muted small"><i class="fas fa-hand-pointer"></i> Haz clic en la imagen
-                    para ampliar</p>
+            </div>
+            <p class="gallery-hint">
+                <i class="fas fa-hand-pointer"></i>
+                <span>Haz clic en la imagen para ampliar</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         Detalles del Evento
+         ================================================================== -->
+    <section id="wedding-details" class="section-full-band">
+        <div class="section-inner">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-kicker">Cuándo &amp; Dónde</span>
+                <h2 class="section-title">Detalles del Evento</h2>
+                <p class="section-subtitle">Todo lo que necesitas saber para acompañarnos en este día inolvidable.</p>
+                <div class="ornament-divider" aria-hidden="true">
+                    <i class="fas fa-ring" style="font-size: 0.9rem;"></i>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <!-- Ceremonia -->
+                <div class="detail-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="detail-icon"><i class="fas fa-church"></i></div>
+                    <h3 class="detail-title">Ceremonia</h3>
+                    <div class="detail-info">Ceremonia Civil en Salones María Luisa</div>
+                    <div class="detail-time-pill">
+                        <i class="far fa-clock"></i>
+                        <span>12:00 horas</span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Salones+María+Luisa+Torredonjimeno"
+                        target="_blank" rel="noopener noreferrer" class="map-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Ver Mapa</span>
+                    </a>
+                </div>
+
+                <!-- Recepción -->
+                <div class="detail-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="detail-icon"><i class="fas fa-glass-cheers"></i></div>
+                    <h3 class="detail-title">Recepción</h3>
+                    <div class="detail-info">Salones María Luisa</div>
+                    <div class="detail-time-pill">
+                        <i class="far fa-clock"></i>
+                        <span>14:00 horas</span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Salones+María+Luisa+Torredonjimeno"
+                        target="_blank" rel="noopener noreferrer" class="map-link">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Ver Mapa</span>
+                    </a>
+                </div>
+
+                <!-- RSVP -->
+                <div class="detail-card detail-card-featured" data-aos="fade-up" data-aos-delay="240">
+                    <div class="detail-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 class="detail-title">Confirmar</h3>
+                    <p class="detail-info">Confirma tu asistencia por teléfono o WhatsApp:</p>
+
+                    <div class="contact-info-block">
+                        <div class="contact-person-row">
+                            <span class="contact-person-name">Ignacio</span>
+                            <div class="contact-actions">
+                                <a href="tel:678022642" class="phone-link" title="Llamar a Ignacio">
+                                    <i class="fas fa-phone-alt"></i> 678 022 642
+                                </a>
+                                <a href="https://wa.me/34678022642?text=Hola%20Ignacio,%20quiero%20confirmar%20mi%20asistencia%20a%20la%20boda.%20%C2%A1Nos%20vemos%20all%C3%AD!"
+                                    target="_blank" rel="noopener noreferrer" class="whatsapp-btn"
+                                    title="Enviar WhatsApp a Ignacio" aria-label="Enviar WhatsApp a Ignacio">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-person-row">
+                            <span class="contact-person-name">Lucía</span>
+                            <div class="contact-actions">
+                                <a href="tel:678073149" class="phone-link" title="Llamar a Lucía">
+                                    <i class="fas fa-phone-alt"></i> 678 073 149
+                                </a>
+                                <a href="https://wa.me/34678073149?text=Hola%20Luc%C3%ADa,%20quiero%20confirmar%20mi%20asistencia%20a%20la%20boda.%20%C2%A1Nos%20vemos%20all%C3%AD!"
+                                    target="_blank" rel="noopener noreferrer" class="whatsapp-btn"
+                                    title="Enviar WhatsApp a Lucía" aria-label="Enviar WhatsApp a Lucía">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="allergy-trigger-wrap">
+                        <span>¿Tienes alergias?</span>
+                        <button type="button" class="allergy-trigger-btn" data-bs-toggle="modal"
+                            data-bs-target="#allergyModal">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Infórmanos aquí</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Detalles -->
-    <section id="wedding-details" style="background-color: var(--color-surface);">
-        <h2 class="section-title" data-aos="fade-up">Detalles del Evento</h2>
-
-        <div class="details-grid">
-            <!-- Ceremonia -->
-            <div class="detail-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="detail-icon"><i class="fas fa-church"></i></div>
-                <h3 class="detail-title">Ceremonia</h3>
-                <div class="detail-info">Ceremonia Civil en Salones María Luisa</div>
-                <div class="detail-info">12:00 horas</div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Salones+María+Luisa+Torredonjimeno"
-                    target="_blank" class="map-link">Ver Mapa</a>
-            </div>
-
-            <!-- Recepción -->
-            <div class="detail-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="detail-icon"><i class="fas fa-glass-cheers"></i></div>
-                <h3 class="detail-title">Recepción</h3>
-                <div class="detail-info">Salones María Luisa</div>
-                <div class="detail-info">14:00 horas</div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Salones+María+Luisa+Torredonjimeno"
-                    target="_blank" class="map-link">Ver Mapa</a>
-            </div>
-
-            <!-- RSVP -->
-            <div class="detail-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="detail-icon"><i class="fas fa-mobile-alt"></i></div>
-                <h3 class="detail-title">Confirmar</h3>
-
-                <div class="contact-info-block" style="margin-bottom: 1rem;">
-                    <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
-                        <span class="fw-bold">Ignacio:</span>
-                        <a href="tel:678022642" class="phone-link" title="Llamar">
-                            <i class="fas fa-phone-alt"></i> 678 022 642
-                        </a>
-                        <a href="https://wa.me/34678022642?text=Hola%20Ignacio,%20quiero%20confirmar%20mi%20asistencia%20a%20la%20boda.%20%C2%A1Nos%20vemos%20all%C3%AD!"
-                            target="_blank" class="whatsapp-btn" title="Enviar WhatsApp">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                    </div>
-                    <div class="d-flex justify-content-center align-items-center gap-2">
-                        <span class="fw-bold">Lucía:</span>
-                        <a href="tel:678073149" class="phone-link" title="Llamar">
-                            <i class="fas fa-phone-alt"></i> 678 073 149
-                        </a>
-                        <a href="https://wa.me/34678073149?text=Hola%20Luc%C3%ADa,%20quiero%20confirmar%20mi%20asistencia%20a%20la%20boda.%20%C2%A1Nos%20vemos%20all%C3%AD!"
-                            target="_blank" class="whatsapp-btn" title="Enviar WhatsApp">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="detail-info" style="font-size: 0.8rem; margin-top: 15px;">
-                    ¿Tienes alergias?
-                    <button type="button" class="btn btn-link p-0" data-bs-toggle="modal" data-bs-target="#allergyModal"
-                        style="color: var(--color-accent); font-size: 0.8rem; text-decoration: none;">
-                        Infórmanos aquí
-                    </button>
-                    <i class="fas fa-info-circle" style="color: var(--color-accent); cursor: pointer;"
-                        data-bs-toggle="modal" data-bs-target="#allergyModal"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Libro de Firmas -->
+    <!-- ==================================================================
+         Libro de Firmas
+         ================================================================== -->
     <section id="guestbook">
         <div data-aos="fade-up">
-            <h2 class="section-title">Libro de Firmas</h2>
+            <div class="section-header">
+                <span class="section-kicker">Palabras con Cariño</span>
+                <h2 class="section-title">Libro de Firmas</h2>
+                <p class="section-subtitle">Déjanos un recuerdo, un consejo o tus mejores deseos para esta nueva etapa.</p>
+                <div class="ornament-divider" aria-hidden="true">
+                    <i class="fas fa-feather-alt" style="font-size: 0.9rem;"></i>
+                </div>
+            </div>
 
             <form class="guestbook-form" action="/agregar-mensaje" method="POST">
                 <div class="form-group">
                     <label for="name">Tu Nombre</label>
-                    <input type="text" id="name" name="nombre" required placeholder="Escribe tu nombre... ">
+                    <input type="text" id="name" name="nombre" required placeholder="Escribe tu nombre...">
                 </div>
                 <div class="form-group">
                     <label for="message">Tus Deseos</label>
                     <textarea id="message" name="mensaje" required
                         placeholder="Déjanos un mensaje bonito..."></textarea>
                 </div>
-                <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                <button type="submit" class="btn-submit" id="guestbookSubmitBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Enviar Mensaje</span>
+                </button>
             </form>
 
             <div class="messages-grid">
                 {% if mensajes %}
                 {% for mensaje in mensajes %}
-                <div class="message-card position-relative">
-                    <div class="message-actions"
-                        style="position: absolute; top: 15px; right: 15px; display: flex; gap: 10px;">
-                        <!-- Edit Button -->
-                        <!-- Edit Button -->
-                        <i class="fas fa-edit text-primary cursor-pointer me-2"
-                            onclick="openEditModal('{{ mensaje.nombre }}', '{{ mensaje.mensaje }}')" title="Editar"></i>
-                        <!-- Delete Button -->
-                        <!-- Delete Button -->
-                        <i class="fas fa-trash-alt text-danger cursor-pointer"
-                            onclick="deleteMessage('{{ mensaje.nombre }}', this)" title="Borrar"></i>
+                <div class="message-card">
+                    <div class="message-actions">
+                        <button type="button" class="msg-action-btn msg-action-edit" title="Editar"
+                            aria-label="Editar mensaje de {{ mensaje.nombre }}"
+                            data-nombre="{{ mensaje.nombre }}" data-mensaje="{{ mensaje.mensaje }}"
+                            onclick="openEditModal(this.dataset.nombre, this.dataset.mensaje)">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button type="button" class="msg-action-btn msg-action-delete" title="Borrar"
+                            aria-label="Borrar mensaje de {{ mensaje.nombre }}"
+                            data-nombre="{{ mensaje.nombre }}"
+                            onclick="deleteMessage(this.dataset.nombre, this)">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
                     </div>
-                    <div class="message-header pe-5">
+                    <div class="message-quote-mark" aria-hidden="true">“</div>
+                    <div class="message-header">
                         <span class="msg-author">{{ mensaje.nombre }}</span>
                         <span class="msg-date">{{ mensaje.fecha }}</span>
                     </div>
@@ -276,35 +420,67 @@
                 </div>
                 {% endfor %}
                 {% else %}
-                <p style="grid-column: 1/-1; text-align: center; color: #999;">Sé el primero en firmar nuestro libro.
-                </p>
+                <p class="guestbook-empty">Sé el primero en firmar nuestro libro.</p>
                 {% endif %}
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- ==================================================================
+         Footer
+         ================================================================== -->
     <footer>
-        <h2 class="footer-names">Ignacio & Lucía</h2>
-        <p>Gracias por acompañarnos en este día tan especial.</p>
+        <div class="footer-crest" aria-hidden="true">I &amp; L</div>
+        <h2 class="footer-names">Ignacio &amp; Lucía</h2>
+        <p class="footer-meta">9 de Octubre de 2027 · Torredonjimeno</p>
+        <p class="footer-note">Gracias por acompañarnos en este día tan especial.</p>
+        <a href="#hero" class="footer-top-link">
+            <i class="fas fa-arrow-up"></i>
+            <span>Volver arriba</span>
+        </a>
     </footer>
 
-    <!-- Modals -->
+    <!-- ==================================================================
+         Control Flotante de Música Ambiental
+         ================================================================== -->
+    {% if cancion %}
+    <audio id="bgMusic" loop preload="metadata">
+        <source src="{{ url_for('servir_musica', filename=cancion) }}" type="audio/mpeg">
+    </audio>
+    <button type="button" id="musicControl" class="music-control" aria-label="Reproducir o pausar música ambiental"
+        aria-pressed="false" title="Música ambiental: River Flows in You">
+        <span class="music-icon-disc" aria-hidden="true">
+            <i class="fas fa-music" id="musicStateIcon"></i>
+        </span>
+        <span class="music-meta">
+            <span class="music-status-label" id="musicStatusLabel">Música en pausa</span>
+            <span class="music-track-name">River Flows in You</span>
+        </span>
+        <span class="music-eq" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+    </button>
+    {% endif %}
 
+    <!-- ==================================================================
+         Modals
+         ================================================================== -->
     <!-- Allergy Modal -->
     <div class="modal fade" id="allergyModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="background-color: var(--color-surface);">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title" style="font-family: var(--font-heading);">Información sobre Alergias</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content luxury-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title">Información sobre Alergias</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
                     <p>Queremos que todos disfruten del banquete con total tranquilidad.</p>
                     <p>Por favor, al confirmar tu asistencia por teléfono, indícanos si tienes alguna alergia
                         alimentaria, intolerancia o sigues alguna dieta especial (vegetariana, vegana, celíaca, etc.).
                     </p>
-                    <p class="text-center mt-3" style="color: var(--color-accent-dark); font-weight: bold;">
+                    <p class="text-center mt-3 mb-0" style="color: var(--color-accent-dark); font-weight: 600;">
                         ¡Nos encargaremos de que tengas un menú delicioso y seguro!
                     </p>
                 </div>
@@ -319,19 +495,20 @@
                 <div
                     class="modal-body p-0 text-center position-relative d-flex align-items-center justify-content-center">
                     <button type="button"
-                        class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3 bg-white"
-                        data-bs-dismiss="modal" aria-label="Close"></button>
+                        class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3"
+                        data-bs-dismiss="modal" aria-label="Cerrar"></button>
 
                     <!-- Navigation Buttons -->
-                    <button class="btn btn-link text-white position-absolute start-0 ms-2 z-3"
-                        onclick="navigateLightbox(-1)" style="font-size: 2rem;">
+                    <button type="button" class="lightbox-nav-btn position-absolute start-0 ms-2 z-3"
+                        onclick="navigateLightbox(-1)" aria-label="Foto anterior">
                         <i class="fas fa-chevron-left"></i>
                     </button>
 
-                    <img src="" id="lightboxImage" class="img-fluid rounded shadow-lg" style="max-height: 90vh;">
+                    <img src="" id="lightboxImage" alt="Vista ampliada" class="img-fluid rounded-4 shadow-lg"
+                        style="max-height: 88vh;">
 
-                    <button class="btn btn-link text-white position-absolute end-0 me-2 z-3"
-                        onclick="navigateLightbox(1)" style="font-size: 2rem;">
+                    <button type="button" class="lightbox-nav-btn position-absolute end-0 me-2 z-3"
+                        onclick="navigateLightbox(1)" aria-label="Foto siguiente">
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
@@ -342,10 +519,10 @@
     <!-- Edit Message Modal -->
     <div class="modal fade" id="editMessageModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+            <div class="modal-content luxury-modal">
                 <div class="modal-header">
                     <h5 class="modal-title">Editar Mensaje</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
                     <form action="/editar-mensaje" method="POST" id="editForm">
@@ -358,11 +535,10 @@
                             <label for="editMensaje" class="form-label">Mensaje</label>
                             <textarea class="form-control" id="editMensaje" name="mensaje" rows="4" required></textarea>
                         </div>
-                        <div class="d-flex justify-content-end">
-                            <button type="button" class="btn btn-secondary me-2"
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-modal-secondary"
                                 data-bs-dismiss="modal">Cancelar</button>
-                            <button type="submit" class="btn btn-primary"
-                                style="background-color: var(--color-accent); border: none;">Guardar Cambios</button>
+                            <button type="submit" class="btn btn-modal-primary">Guardar Cambios</button>
                         </div>
                     </form>
                 </div>
@@ -370,107 +546,489 @@
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
     <!-- Thank You Overlay -->
-    <div id="thankYouOverlay" class="thank-you-overlay">
+    <div id="thankYouOverlay" class="thank-you-overlay" role="status" aria-live="polite">
         <div class="thank-you-card">
-            <i class="fas fa-heart" style="font-size: 3rem; color: var(--color-accent); margin-bottom: 1rem;"></i>
-            <h3 style="font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-accent-dark);">¡Gracias!
-            </h3>
-            <p style="font-size: 1.2rem; color: var(--color-text-light);">Tu mensaje ha sido guardado.</p>
+            <div class="thank-you-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h3 style="font-family: var(--font-heading); font-size: 2.4rem; color: var(--color-velvet);">¡Gracias!</h3>
+            <p class="mb-0" style="font-size: 1.05rem; color: var(--color-text-muted);">Tu mensaje ha sido guardado en
+                nuestro libro de firmas.</p>
         </div>
     </div>
 
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
     <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ==================================================================
         // Init AOS
+        // ==================================================================
         AOS.init({
             once: true,
-            offset: 100
+            offset: 80,
+            duration: 850,
+            easing: 'ease-out-cubic',
+            disable: () => prefersReducedMotion
         });
 
-        // Parallax Effect
-        window.addEventListener('scroll', function () {
-            const scrolled = window.pageYOffset;
-            const heroBg = document.getElementById('heroBg');
-            if (heroBg) heroBg.style.transform = 'translateY(' + (scrolled * 0.5) + 'px)';
-        });
+        // ==================================================================
+        // Welcome Curtain & Ambient Music Controller
+        // ==================================================================
+        const welcomeCurtain = document.getElementById('welcomeCurtain');
+        const openInvitationBtn = document.getElementById('openInvitationBtn');
+        const enterSilentBtn = document.getElementById('enterSilentBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        const musicStatusLabel = document.getElementById('musicStatusLabel');
+        const musicStateIcon = document.getElementById('musicStateIcon');
 
+        const MUSIC_TARGET_VOL = 0.42;
+        const STORAGE_STATE_KEY = 'boda_music_state';
+        const STORAGE_TIME_KEY = 'boda_music_time';
+        let fadeRafId = null;
+
+        function setMusicUI(playing) {
+            if (!musicControl) return;
+            musicControl.classList.toggle('is-playing', playing);
+            musicControl.setAttribute('aria-pressed', playing ? 'true' : 'false');
+            if (musicStatusLabel) {
+                musicStatusLabel.textContent = playing ? 'Sonando' : 'Música en pausa';
+            }
+            if (musicStateIcon) {
+                musicStateIcon.className = playing ? 'fas fa-pause' : 'fas fa-play';
+            }
+        }
+
+        function fadeAudioVolume(audio, targetVolume, durationMs, onComplete) {
+            if (!audio) return;
+            if (fadeRafId) cancelAnimationFrame(fadeRafId);
+
+            if (prefersReducedMotion || durationMs <= 0) {
+                audio.volume = targetVolume;
+                if (onComplete) onComplete();
+                return;
+            }
+
+            const startVolume = audio.volume;
+            const startTime = performance.now();
+
+            function step(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / durationMs, 1);
+                // Smooth ease-out curve
+                const eased = 1 - Math.pow(1 - progress, 2);
+                audio.volume = Math.max(0, Math.min(1, startVolume + (targetVolume - startVolume) * eased));
+
+                if (progress < 1) {
+                    fadeRafId = requestAnimationFrame(step);
+                } else {
+                    fadeRafId = null;
+                    if (onComplete) onComplete();
+                }
+            }
+
+            fadeRafId = requestAnimationFrame(step);
+        }
+
+        async function startMusicSmooth() {
+            if (!bgMusic) return;
+
+            // Avoid duplicate restarts if already playing
+            if (!bgMusic.paused) {
+                setMusicUI(true);
+                return;
+            }
+
+            try {
+                const savedTime = parseFloat(sessionStorage.getItem(STORAGE_TIME_KEY));
+                if (!Number.isNaN(savedTime) && savedTime > 0 && bgMusic.currentTime === 0) {
+                    if (bgMusic.readyState >= 1 && savedTime < bgMusic.duration) {
+                        bgMusic.currentTime = savedTime;
+                    } else {
+                        bgMusic.addEventListener('loadedmetadata', () => {
+                            if (savedTime < bgMusic.duration) {
+                                bgMusic.currentTime = savedTime;
+                            }
+                        }, { once: true });
+                    }
+                }
+
+                bgMusic.volume = 0;
+                await bgMusic.play();
+                setMusicUI(true);
+                sessionStorage.setItem(STORAGE_STATE_KEY, 'playing');
+                fadeAudioVolume(bgMusic, MUSIC_TARGET_VOL, 2200);
+            } catch (err) {
+                console.warn('No se pudo iniciar la reproducción automática:', err);
+                setMusicUI(false);
+            }
+        }
+
+        function pauseMusicSmooth() {
+            if (!bgMusic) return;
+            sessionStorage.setItem(STORAGE_STATE_KEY, 'paused');
+            sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || 0));
+            setMusicUI(false);
+
+            fadeAudioVolume(bgMusic, 0, 500, () => {
+                bgMusic.pause();
+            });
+        }
+
+        if (bgMusic) {
+            setMusicUI(false);
+
+            // Persist playback timestamp periodically without interrupting audio
+            setInterval(() => {
+                if (!bgMusic.paused) {
+                    sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || 0));
+                }
+            }, 1500);
+
+            window.addEventListener('pagehide', () => {
+                if (!bgMusic.paused) {
+                    sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || 0));
+                }
+            });
+        }
+
+        if (musicControl) {
+            musicControl.addEventListener('click', () => {
+                if (!bgMusic) return;
+                if (bgMusic.paused) {
+                    startMusicSmooth();
+                } else {
+                    pauseMusicSmooth();
+                }
+            });
+        }
+
+        function closeWelcomeCurtain(withMusic) {
+            if (!welcomeCurtain) return;
+            welcomeCurtain.classList.add('is-leaving');
+            document.body.classList.remove('curtain-open');
+
+            if (withMusic) {
+                startMusicSmooth();
+            } else if (bgMusic) {
+                sessionStorage.setItem(STORAGE_STATE_KEY, 'paused');
+                setMusicUI(false);
+            }
+
+            if (!prefersReducedMotion && typeof confetti === 'function') {
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 55,
+                        spread: 75,
+                        origin: { y: 0.55 },
+                        colors: ['#c59b6d', '#e5cba8', '#f5ede2', '#9a6e41']
+                    });
+                }, 280);
+            }
+        }
+
+        if (openInvitationBtn) {
+            openInvitationBtn.addEventListener('click', () => closeWelcomeCurtain(true));
+        }
+
+        if (enterSilentBtn) {
+            enterSilentBtn.addEventListener('click', () => closeWelcomeCurtain(false));
+        }
+
+        // ==================================================================
+        // Navbar Scroll State, Progress Bar & Active Section Highlight
+        // ==================================================================
+        const mainNav = document.getElementById('mainNav');
+        const scrollProgressBar = document.getElementById('scrollProgressBar');
+        const heroBg = document.getElementById('heroBg');
+        const navAnchors = document.querySelectorAll('.nav-links a');
+        const trackedSections = ['hero', 'our-story', 'wedding-details', 'guestbook']
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
+
+        function handleScrollEffects() {
+            const scrolled = window.scrollY || window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+            if (mainNav) {
+                mainNav.classList.toggle('scrolled', scrolled > 40);
+            }
+
+            if (scrollProgressBar && docHeight > 0) {
+                const pct = Math.min(100, Math.max(0, (scrolled / docHeight) * 100));
+                scrollProgressBar.style.width = `${pct}%`;
+            }
+
+            if (heroBg && !prefersReducedMotion && window.innerWidth > 768) {
+                heroBg.style.transform = `translate3d(0, ${scrolled * 0.35}px, 0)`;
+            }
+
+            // Highlight current section in navbar
+            const marker = scrolled + 140;
+            let activeId = 'hero';
+            for (const sec of trackedSections) {
+                if (sec.offsetTop <= marker) {
+                    activeId = sec.id;
+                }
+            }
+            navAnchors.forEach(a => {
+                const isMatch = a.getAttribute('href') === `#${activeId}`;
+                a.classList.toggle('active-link', isMatch);
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollEffects, { passive: true });
+        handleScrollEffects();
+
+        // ==================================================================
+        // Hero Ambient Gold Particles Canvas
+        // ==================================================================
+        (function initHeroParticles() {
+            const canvas = document.getElementById('heroParticles');
+            if (!canvas || prefersReducedMotion) return;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let particles = [];
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+                const count = width < 768 ? 20 : 42;
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -(Math.random() * 0.35 + 0.12),
+                    alpha: Math.random() * 0.5 + 0.2
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(229, 203, 168, ${p.alpha})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+            requestAnimationFrame(draw);
+        })();
+
+        // ==================================================================
         // Countdown
+        // ==================================================================
+        function setDigitValue(el, nextValue) {
+            if (!el) return;
+            if (el.textContent !== nextValue) {
+                el.textContent = nextValue;
+                if (!prefersReducedMotion) {
+                    el.classList.remove('tick');
+                    void el.offsetWidth;
+                    el.classList.add('tick');
+                }
+            }
+        }
+
         function updateCountdown() {
             const weddingDate = new Date('October 9, 2027 16:00:00').getTime();
             const now = new Date().getTime();
-            const timeLeft = weddingDate - now;
+            const timeLeft = Math.max(0, weddingDate - now);
 
             const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
             const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
 
-            if (document.getElementById('days')) {
-                document.getElementById('days').textContent = String(days).padStart(2, '0');
-                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-            }
+            setDigitValue(document.getElementById('days'), String(days).padStart(2, '0'));
+            setDigitValue(document.getElementById('hours'), String(hours).padStart(2, '0'));
+            setDigitValue(document.getElementById('minutes'), String(minutes).padStart(2, '0'));
+            setDigitValue(document.getElementById('seconds'), String(seconds).padStart(2, '0'));
         }
 
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
+        // ==================================================================
         // Mobile Menu
+        // ==================================================================
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
 
+        function setMobileMenuState(open) {
+            if (!navLinks || !mobileMenuBtn) return;
+            navLinks.classList.toggle('active', open);
+            mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-bars', !open);
+                icon.classList.toggle('fa-times', open);
+            }
+        }
+
         if (mobileMenuBtn) {
             mobileMenuBtn.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-
-                // Change icon based on state
-                const icon = mobileMenuBtn.querySelector('i');
-                if (navLinks.classList.contains('active')) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-times');
-                } else {
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                }
+                const isOpen = navLinks.classList.contains('active');
+                setMobileMenuState(!isOpen);
             });
 
-            // Close menu when a link is clicked
             document.querySelectorAll('.nav-links a').forEach(link => {
-                link.addEventListener('click', () => {
-                    navLinks.classList.remove('active');
-                    const icon = mobileMenuBtn.querySelector('i');
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                });
+                link.addEventListener('click', () => setMobileMenuState(false));
             });
         }
 
+        // ==================================================================
         // Lightbox Function
+        // ==================================================================
         let currentImageIndex = 0;
         const carouselImages = [];
 
-        // Initialize images array on load
         document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.carousel-item img').forEach((img, index) => {
+            document.querySelectorAll('.carousel-item img').forEach((img) => {
                 carouselImages.push(img.src);
             });
         });
 
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            if (img) {
+                const src = img.src;
+                currentImageIndex = Math.max(0, carouselImages.indexOf(src));
+                updateLightboxImage();
 
-        // AJAX Guestbook Handling
+                const lightboxModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('lightboxModal'));
+                lightboxModal.show();
+            }
+        }
+
+        function navigateLightbox(direction) {
+            if (!carouselImages.length) return;
+            currentImageIndex += direction;
+            if (currentImageIndex >= carouselImages.length) {
+                currentImageIndex = 0;
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = carouselImages.length - 1;
+            }
+            updateLightboxImage();
+        }
+
+        function updateLightboxImage() {
+            const lightboxImage = document.getElementById('lightboxImage');
+            if (lightboxImage && carouselImages[currentImageIndex]) {
+                lightboxImage.src = carouselImages[currentImageIndex];
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const lightboxEl = document.getElementById('lightboxModal');
+            if (lightboxEl && lightboxEl.classList.contains('show')) {
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+            }
+        });
+
+        // ==================================================================
+        // Guestbook Helpers & AJAX Handling (Preserving All Endpoints)
+        // ==================================================================
+        function createMessageCardElement(nombre, mensaje, fecha) {
+            const newCard = document.createElement('div');
+            newCard.className = 'message-card';
+            newCard.style.animation = 'messageAppear 0.7s var(--ease-luxury)';
+
+            const actionsDiv = document.createElement('div');
+            actionsDiv.className = 'message-actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'msg-action-btn msg-action-edit';
+            editBtn.title = 'Editar';
+            editBtn.setAttribute('aria-label', `Editar mensaje de ${nombre}`);
+            editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+            editBtn.addEventListener('click', () => openEditModal(
+                newCard.querySelector('.msg-author').textContent,
+                newCard.dataset.rawMensaje || mensaje
+            ));
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'msg-action-btn msg-action-delete';
+            deleteBtn.title = 'Borrar';
+            deleteBtn.setAttribute('aria-label', `Borrar mensaje de ${nombre}`);
+            deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+            deleteBtn.addEventListener('click', () => deleteMessage(
+                newCard.querySelector('.msg-author').textContent,
+                deleteBtn
+            ));
+
+            actionsDiv.appendChild(editBtn);
+            actionsDiv.appendChild(deleteBtn);
+
+            const quoteMark = document.createElement('div');
+            quoteMark.className = 'message-quote-mark';
+            quoteMark.setAttribute('aria-hidden', 'true');
+            quoteMark.textContent = '“';
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'message-header';
+
+            const authorSpan = document.createElement('span');
+            authorSpan.className = 'msg-author';
+            authorSpan.textContent = nombre;
+
+            const dateSpan = document.createElement('span');
+            dateSpan.className = 'msg-date';
+            dateSpan.textContent = fecha;
+
+            headerDiv.appendChild(authorSpan);
+            headerDiv.appendChild(dateSpan);
+
+            const bodyDiv = document.createElement('div');
+            bodyDiv.className = 'msg-body';
+            bodyDiv.textContent = `"${mensaje}"`;
+
+            newCard.dataset.rawMensaje = mensaje;
+            newCard.appendChild(actionsDiv);
+            newCard.appendChild(quoteMark);
+            newCard.appendChild(headerDiv);
+            newCard.appendChild(bodyDiv);
+
+            return newCard;
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             // Add Message
             const addForm = document.querySelector('.guestbook-form');
+            const submitBtn = document.getElementById('guestbookSubmitBtn');
+
             if (addForm) {
                 addForm.addEventListener('submit', async (e) => {
                     e.preventDefault();
                     const formData = new FormData(addForm);
+                    if (submitBtn) submitBtn.disabled = true;
 
                     try {
                         const response = await fetch('/agregar-mensaje', {
@@ -480,45 +1038,28 @@
                         const data = await response.json();
 
                         if (data.success) {
-                            // Trigger Confetti
-                            confetti({
-                                particleCount: 150,
-                                spread: 70,
-                                origin: { y: 0.6 },
-                                colors: ['#d4a373', '#eaddcf', '#f2e6d9'] // Theme colors
-                            });
+                            if (!prefersReducedMotion && typeof confetti === 'function') {
+                                confetti({
+                                    particleCount: 140,
+                                    spread: 75,
+                                    origin: { y: 0.6 },
+                                    colors: ['#c59b6d', '#e5cba8', '#f2e8df', '#9a6e41']
+                                });
+                            }
 
-                            // Show Thank You Overlay
                             const overlay = document.getElementById('thankYouOverlay');
-                            overlay.classList.add('active');
-                            setTimeout(() => {
-                                overlay.classList.remove('active');
-                            }, 3000);
+                            if (overlay) {
+                                overlay.classList.add('active');
+                                setTimeout(() => {
+                                    overlay.classList.remove('active');
+                                }, 3000);
+                            }
 
-                            // Create new message card
                             const grid = document.querySelector('.messages-grid');
-                            const newCard = document.createElement('div');
-                            newCard.className = 'message-card position-relative';
-                            newCard.style.animation = 'fadeIn 1s ease';
+                            const newCard = createMessageCardElement(data.nombre, data.mensaje, data.fecha);
 
-                            newCard.innerHTML = `
-                                <div class="message-actions"
-                                    style="position: absolute; top: 15px; right: 15px; display: flex; gap: 10px;">
-                                    <i class="fas fa-edit text-primary cursor-pointer me-2"
-                                        onclick="openEditModal('${data.nombre}', '${data.mensaje}')"
-                                        title="Editar"></i>
-                                    <i class="fas fa-trash-alt text-danger cursor-pointer"
-                                        onclick="deleteMessage('${data.nombre}', this)"
-                                        title="Borrar"></i>
-                                </div>
-                                <div class="message-header pe-5">
-                                    <span class="msg-author">${data.nombre}</span>
-                                    <span class="msg-date">${data.fecha}</span>
-                                </div>
-                                <div class="msg-body">"${data.mensaje}"</div>
-                            `;
-
-                            if (grid.querySelector('p')) {
+                            const emptyMsg = grid.querySelector('.guestbook-empty');
+                            if (emptyMsg) {
                                 grid.innerHTML = '';
                                 grid.appendChild(newCard);
                             } else {
@@ -529,6 +1070,8 @@
                         }
                     } catch (err) {
                         console.error('Error adding message:', err);
+                    } finally {
+                        if (submitBtn) submitBtn.disabled = false;
                     }
                 });
             }
@@ -549,25 +1092,27 @@
                         const data = await response.json();
 
                         if (data.success) {
-                            // Find the card and update it directly
-                            // Searching by author name isn't perfect if duplicates exist, but consistent with current logic
                             const authors = document.querySelectorAll('.msg-author');
-                            for (let author of authors) {
+                            for (const author of authors) {
                                 if (author.textContent === originalName) {
                                     const card = author.closest('.message-card');
                                     author.textContent = data.nombre;
                                     card.querySelector('.msg-body').textContent = `"${data.mensaje}"`;
+                                    card.dataset.rawMensaje = data.mensaje;
 
-                                    // Update onclick handlers for next edit/delete
-                                    const editBtn = card.querySelector('.fa-edit');
-                                    const deleteBtn = card.querySelector('.fa-trash-alt');
+                                    const editBtn = card.querySelector('.msg-action-edit');
+                                    const deleteBtn = card.querySelector('.msg-action-delete');
 
-                                    editBtn.setAttribute('onclick', `openEditModal('${data.nombre}', '${data.mensaje}')`);
-                                    deleteBtn.setAttribute('onclick', `deleteMessage('${data.nombre}', this)`);
+                                    if (editBtn) {
+                                        editBtn.dataset.nombre = data.nombre;
+                                        editBtn.dataset.mensaje = data.mensaje;
+                                    }
+                                    if (deleteBtn) {
+                                        deleteBtn.dataset.nombre = data.nombre;
+                                    }
 
-                                    // Close modal
                                     const modal = bootstrap.Modal.getInstance(document.getElementById('editMessageModal'));
-                                    modal.hide();
+                                    if (modal) modal.hide();
                                     break;
                                 }
                             }
@@ -594,47 +1139,21 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    // Fade out and remove
                     const card = element.closest('.message-card');
-                    card.style.transition = 'all 0.5s ease';
+                    const grid = document.querySelector('.messages-grid');
+                    card.style.transition = 'all 0.45s ease';
                     card.style.opacity = '0';
-                    card.style.transform = 'scale(0.9)';
+                    card.style.transform = 'scale(0.92)';
 
                     setTimeout(() => {
                         card.remove();
-                    }, 500);
+                        if (grid && !grid.querySelector('.message-card')) {
+                            grid.innerHTML = '<p class="guestbook-empty">Sé el primero en firmar nuestro libro.</p>';
+                        }
+                    }, 450);
                 }
             } catch (err) {
                 console.error('Error deleting message:', err);
-            }
-        }
-
-        function openLightbox(element) {
-            const img = element.querySelector('img');
-            if (img) {
-                const src = img.src;
-                currentImageIndex = carouselImages.indexOf(src);
-                updateLightboxImage();
-
-                const lightboxModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
-                lightboxModal.show();
-            }
-        }
-
-        function navigateLightbox(direction) {
-            currentImageIndex += direction;
-            if (currentImageIndex >= carouselImages.length) {
-                currentImageIndex = 0;
-            } else if (currentImageIndex < 0) {
-                currentImageIndex = carouselImages.length - 1;
-            }
-            updateLightboxImage();
-        }
-
-        function updateLightboxImage() {
-            const lightboxImage = document.getElementById('lightboxImage');
-            if (lightboxImage) {
-                lightboxImage.src = carouselImages[currentImageIndex];
             }
         }
 
@@ -644,7 +1163,7 @@
             document.getElementById('editNombre').value = nombre;
             document.getElementById('editMensaje').value = mensaje;
 
-            const editModal = new bootstrap.Modal(document.getElementById('editMessageModal'));
+            const editModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('editMessageModal'));
             editModal.show();
         }
     </script>

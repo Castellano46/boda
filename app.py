@@ -1,14 +1,15 @@
-from flask import Flask, render_template, request, redirect, jsonify
+from flask import Flask, render_template, request, redirect, jsonify, send_from_directory
 from datetime import datetime, timedelta
 import csv
 import os
-from datetime import datetime
 
 app = Flask(__name__)
 
 # Archivo donde se guardarán los mensajes
 #ARCHIVO_MENSAJES = 'mensajes.csv'
-ARCHIVO_MENSAJES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mensajes.csv')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ARCHIVO_MENSAJES = os.path.join(BASE_DIR, 'mensajes.csv')
+CARPETA_MUSICA = os.path.join(BASE_DIR, 'musica')
 
 def leer_mensajes():
     """Lee todos los mensajes del archivo CSV"""
@@ -42,13 +43,22 @@ def guardar_mensaje(nombre, mensaje):
         })
     return fecha_str
 
+def obtener_cancion():
+    """Devuelve el nombre del primer archivo de audio disponible en la carpeta musica"""
+    if os.path.isdir(CARPETA_MUSICA):
+        for nombre in sorted(os.listdir(CARPETA_MUSICA)):
+            if nombre.lower().endswith(('.mp3', '.ogg', '.wav', '.m4a')):
+                return nombre
+    return None
+
 @app.route('/')
 def index():
     """Sirve la página principal con los mensajes existentes"""
     mensajes = leer_mensajes()
     # Invertir el orden para mostrar los más recientes primero
     mensajes.reverse()
-    return render_template('index.html', mensajes=mensajes)
+    cancion = obtener_cancion()
+    return render_template('index.html', mensajes=mensajes, cancion=cancion)
 
 @app.route('/agregar-mensaje', methods=['POST'])
 def agregar_mensaje():
@@ -125,6 +135,11 @@ def editar_mensaje():
     except Exception as e:
         print(f"Error al editar mensaje: {e}")
         return jsonify({'success': False})
+
+@app.route('/musica/<path:filename>')
+def servir_musica(filename):
+    """Sirve los archivos de audio desde la carpeta musica"""
+    return send_from_directory(CARPETA_MUSICA, filename)
 
 if __name__ == '__main__':
     app.run(debug=True)
