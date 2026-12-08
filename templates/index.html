@@ -62,10 +62,6 @@
                     <i class="fas fa-envelope-open-text"></i>
                     <span>Abrir Invitación</span>
                 </button>
-                <button type="button" id="enterSilentBtn" class="btn-enter-silent">
-                    <i class="fas fa-volume-mute"></i>
-                    <span>Entrar sin música</span>
-                </button>
             </div>
         </div>
     </div>
@@ -228,36 +224,86 @@
 
             <div class="gallery-frame">
                 <div id="storyCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                    <div class="carousel-media-wrap position-relative">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active" onclick="openLightbox(this)"
+                                data-caption="Nuestro Gran Día">
+                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                                    class="d-block w-100" alt="Nuestro Gran Día">
+                                <span class="carousel-overlay-pill">
+                                    <i class="fas fa-expand-alt"></i>
+                                    <span>Ver pantalla completa</span>
+                                </span>
+                            </div>
+                            <div class="carousel-item" onclick="openLightbox(this)"
+                                data-caption="Camino al Altar">
+                                <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                                    class="d-block w-100" alt="Camino al Altar" loading="lazy">
+                                <span class="carousel-overlay-pill">
+                                    <i class="fas fa-expand-alt"></i>
+                                    <span>Ver pantalla completa</span>
+                                </span>
+                            </div>
+                            <div class="carousel-item" onclick="openLightbox(this)"
+                                data-caption="Cómplices de Vida">
+                                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1350&q=80"
+                                    class="d-block w-100" alt="Cómplices de Vida" loading="lazy">
+                                <span class="carousel-overlay-pill">
+                                    <i class="fas fa-expand-alt"></i>
+                                    <span>Ver pantalla completa</span>
+                                </span>
+                            </div>
+                            <div class="carousel-item" onclick="openLightbox(this)"
+                                data-caption="Promesas Eternas">
+                                <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1350&q=80"
+                                    class="d-block w-100" alt="Promesas Eternas" loading="lazy">
+                                <span class="carousel-overlay-pill">
+                                    <i class="fas fa-expand-alt"></i>
+                                    <span>Ver pantalla completa</span>
+                                </span>
+                            </div>
+                            <div class="carousel-item" onclick="openLightbox(this)"
+                                data-caption="Momentos Inolvidables">
+                                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1350&q=80"
+                                    class="d-block w-100" alt="Momentos Inolvidables" loading="lazy">
+                                <span class="carousel-overlay-pill">
+                                    <i class="fas fa-expand-alt"></i>
+                                    <span>Ver pantalla completa</span>
+                                </span>
+                            </div>
+                            <div class="carousel-item" onclick="openLightbox(this)"
+                                data-caption="Amor en Cada Detalle">
+                                <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1350&q=80"
+                                    class="d-block w-100" alt="Amor en Cada Detalle" loading="lazy">
+                                <span class="carousel-overlay-pill">
+                                    <i class="fas fa-expand-alt"></i>
+                                    <span>Ver pantalla completa</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#storyCarousel"
+                            data-bs-slide="prev" aria-label="Imagen anterior">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#storyCarousel"
+                            data-bs-slide="next" aria-label="Imagen siguiente">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
                     <div class="carousel-indicators">
                         <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="0" class="active"
                             aria-current="true" aria-label="Foto 1"></button>
                         <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="1"
                             aria-label="Foto 2"></button>
+                        <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="2"
+                            aria-label="Foto 3"></button>
+                        <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="3"
+                            aria-label="Foto 4"></button>
+                        <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="4"
+                            aria-label="Foto 5"></button>
+                        <button type="button" data-bs-target="#storyCarousel" data-bs-slide-to="5"
+                            aria-label="Foto 6"></button>
                     </div>
-                    <div class="carousel-inner">
-                        <div class="carousel-item active" onclick="openLightbox(this)">
-                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                                class="d-block w-100" alt="Foto">
-                            <span class="carousel-overlay-pill">
-                                <i class="fas fa-expand-alt"></i> Ver pantalla completa
-                            </span>
-                        </div>
-                        <div class="carousel-item" onclick="openLightbox(this)">
-                            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                                class="d-block w-100" alt="Foto">
-                            <span class="carousel-overlay-pill">
-                                <i class="fas fa-expand-alt"></i> Ver pantalla completa
-                            </span>
-                        </div>
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#storyCarousel"
-                        data-bs-slide="prev" aria-label="Imagen anterior">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#storyCarousel"
-                        data-bs-slide="next" aria-label="Imagen siguiente">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    </button>
                 </div>
             </div>
             <p class="gallery-hint">
@@ -444,7 +490,7 @@
          Control Flotante de Música Ambiental
          ================================================================== -->
     {% if cancion %}
-    <audio id="bgMusic" loop preload="metadata">
+    <audio id="bgMusic" loop preload="auto">
         <source src="{{ url_for('servir_musica', filename=cancion) }}" type="audio/mpeg">
     </audio>
     <button type="button" id="musicControl" class="music-control" aria-label="Reproducir o pausar música ambiental"
@@ -491,26 +537,49 @@
     <!-- Image Lightbox Modal -->
     <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-xl">
-            <div class="modal-content bg-transparent border-0 shadow-none">
-                <div
-                    class="modal-body p-0 text-center position-relative d-flex align-items-center justify-content-center">
-                    <button type="button"
-                        class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3"
-                        data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            <div class="modal-content border-0 shadow-none">
+                <div class="modal-body p-2 p-md-3">
+                    <div class="lightbox-shell">
+                        <div class="lightbox-topbar">
+                            <div class="lightbox-meta">
+                                <span class="lightbox-counter" id="lightboxCounter">1 / 6</span>
+                                <span class="lightbox-caption" id="lightboxCaption">Nuestros Recuerdos</span>
+                            </div>
+                            <button type="button" class="lightbox-close-btn" data-bs-dismiss="modal"
+                                aria-label="Cerrar galería">
+                                <i class="fas fa-times"></i>
+                                <span>Cerrar</span>
+                            </button>
+                        </div>
 
-                    <!-- Navigation Buttons -->
-                    <button type="button" class="lightbox-nav-btn position-absolute start-0 ms-2 z-3"
-                        onclick="navigateLightbox(-1)" aria-label="Foto anterior">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
+                        <div class="lightbox-stage">
+                            <button type="button" class="lightbox-nav-btn lightbox-nav-desktop"
+                                onclick="navigateLightbox(-1)" aria-label="Foto anterior">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
 
-                    <img src="" id="lightboxImage" alt="Vista ampliada" class="img-fluid rounded-4 shadow-lg"
-                        style="max-height: 88vh;">
+                            <div class="lightbox-image-frame" id="lightboxSwipeZone">
+                                <img src="" id="lightboxImage" alt="Vista ampliada">
+                            </div>
 
-                    <button type="button" class="lightbox-nav-btn position-absolute end-0 me-2 z-3"
-                        onclick="navigateLightbox(1)" aria-label="Foto siguiente">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
+                            <button type="button" class="lightbox-nav-btn lightbox-nav-desktop"
+                                onclick="navigateLightbox(1)" aria-label="Foto siguiente">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="lightbox-mobile-bar">
+                            <button type="button" class="lightbox-nav-btn" onclick="navigateLightbox(-1)"
+                                aria-label="Foto anterior">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="lightbox-mobile-hint">Desliza o navega</span>
+                            <button type="button" class="lightbox-nav-btn" onclick="navigateLightbox(1)"
+                                aria-label="Foto siguiente">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -582,13 +651,15 @@
         // ==================================================================
         const welcomeCurtain = document.getElementById('welcomeCurtain');
         const openInvitationBtn = document.getElementById('openInvitationBtn');
-        const enterSilentBtn = document.getElementById('enterSilentBtn');
         const bgMusic = document.getElementById('bgMusic');
         const musicControl = document.getElementById('musicControl');
         const musicStatusLabel = document.getElementById('musicStatusLabel');
         const musicStateIcon = document.getElementById('musicStateIcon');
 
-        const MUSIC_TARGET_VOL = 0.42;
+        // El archivo MP3 tiene silencio inicial hasta ~5.0s; saltamos directo al primer acorde
+        const MUSIC_INTRO_OFFSET = 5.0;
+        const MUSIC_TARGET_VOL = 0.45;
+        const MUSIC_INITIAL_VOL = 0.16;
         const STORAGE_STATE_KEY = 'boda_music_state';
         const STORAGE_TIME_KEY = 'boda_music_time';
         let fadeRafId = null;
@@ -621,7 +692,6 @@
             function step(now) {
                 const elapsed = now - startTime;
                 const progress = Math.min(elapsed / durationMs, 1);
-                // Smooth ease-out curve
                 const eased = 1 - Math.pow(1 - progress, 2);
                 audio.volume = Math.max(0, Math.min(1, startVolume + (targetVolume - startVolume) * eased));
 
@@ -636,34 +706,57 @@
             fadeRafId = requestAnimationFrame(step);
         }
 
+        function getDesiredStartTime() {
+            const savedTime = parseFloat(sessionStorage.getItem(STORAGE_TIME_KEY));
+            if (!Number.isNaN(savedTime) && savedTime >= MUSIC_INTRO_OFFSET) {
+                return savedTime;
+            }
+            return MUSIC_INTRO_OFFSET;
+        }
+
+        function applyStartTime(audio, desiredTime) {
+            if (!audio) return;
+            if (audio.readyState >= 1) {
+                const safeTime = audio.duration && desiredTime < audio.duration
+                    ? desiredTime
+                    : MUSIC_INTRO_OFFSET;
+                if (audio.currentTime < MUSIC_INTRO_OFFSET || Math.abs(audio.currentTime - safeTime) > 0.4) {
+                    audio.currentTime = safeTime;
+                }
+            } else {
+                audio.addEventListener('loadedmetadata', () => {
+                    const safeTime = audio.duration && desiredTime < audio.duration
+                        ? desiredTime
+                        : MUSIC_INTRO_OFFSET;
+                    audio.currentTime = safeTime;
+                }, { once: true });
+            }
+        }
+
         async function startMusicSmooth() {
             if (!bgMusic) return;
 
-            // Avoid duplicate restarts if already playing
             if (!bgMusic.paused) {
                 setMusicUI(true);
                 return;
             }
 
             try {
-                const savedTime = parseFloat(sessionStorage.getItem(STORAGE_TIME_KEY));
-                if (!Number.isNaN(savedTime) && savedTime > 0 && bgMusic.currentTime === 0) {
-                    if (bgMusic.readyState >= 1 && savedTime < bgMusic.duration) {
-                        bgMusic.currentTime = savedTime;
-                    } else {
-                        bgMusic.addEventListener('loadedmetadata', () => {
-                            if (savedTime < bgMusic.duration) {
-                                bgMusic.currentTime = savedTime;
-                            }
-                        }, { once: true });
-                    }
+                const desiredTime = getDesiredStartTime();
+                if (bgMusic.currentTime < MUSIC_INTRO_OFFSET) {
+                    applyStartTime(bgMusic, desiredTime);
                 }
 
-                bgMusic.volume = 0;
+                bgMusic.volume = MUSIC_INITIAL_VOL;
                 await bgMusic.play();
+
+                if (bgMusic.currentTime < MUSIC_INTRO_OFFSET) {
+                    applyStartTime(bgMusic, desiredTime);
+                }
+
                 setMusicUI(true);
                 sessionStorage.setItem(STORAGE_STATE_KEY, 'playing');
-                fadeAudioVolume(bgMusic, MUSIC_TARGET_VOL, 2200);
+                fadeAudioVolume(bgMusic, MUSIC_TARGET_VOL, 480);
             } catch (err) {
                 console.warn('No se pudo iniciar la reproducción automática:', err);
                 setMusicUI(false);
@@ -673,27 +766,32 @@
         function pauseMusicSmooth() {
             if (!bgMusic) return;
             sessionStorage.setItem(STORAGE_STATE_KEY, 'paused');
-            sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || 0));
+            sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || MUSIC_INTRO_OFFSET));
             setMusicUI(false);
 
-            fadeAudioVolume(bgMusic, 0, 500, () => {
+            fadeAudioVolume(bgMusic, 0, 350, () => {
                 bgMusic.pause();
             });
         }
 
         if (bgMusic) {
             setMusicUI(false);
+            // Pre-posiciona al primer acorde en cuanto los metadatos estén listos
+            bgMusic.addEventListener('loadedmetadata', () => {
+                if (bgMusic.paused && bgMusic.currentTime < MUSIC_INTRO_OFFSET) {
+                    bgMusic.currentTime = getDesiredStartTime();
+                }
+            }, { once: true });
 
-            // Persist playback timestamp periodically without interrupting audio
             setInterval(() => {
                 if (!bgMusic.paused) {
-                    sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || 0));
+                    sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || MUSIC_INTRO_OFFSET));
                 }
             }, 1500);
 
             window.addEventListener('pagehide', () => {
                 if (!bgMusic.paused) {
-                    sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || 0));
+                    sessionStorage.setItem(STORAGE_TIME_KEY, String(bgMusic.currentTime || MUSIC_INTRO_OFFSET));
                 }
             });
         }
@@ -709,17 +807,11 @@
             });
         }
 
-        function closeWelcomeCurtain(withMusic) {
+        function closeWelcomeCurtain() {
             if (!welcomeCurtain) return;
+            startMusicSmooth();
             welcomeCurtain.classList.add('is-leaving');
             document.body.classList.remove('curtain-open');
-
-            if (withMusic) {
-                startMusicSmooth();
-            } else if (bgMusic) {
-                sessionStorage.setItem(STORAGE_STATE_KEY, 'paused');
-                setMusicUI(false);
-            }
 
             if (!prefersReducedMotion && typeof confetti === 'function') {
                 setTimeout(() => {
@@ -734,11 +826,7 @@
         }
 
         if (openInvitationBtn) {
-            openInvitationBtn.addEventListener('click', () => closeWelcomeCurtain(true));
-        }
-
-        if (enterSilentBtn) {
-            enterSilentBtn.addEventListener('click', () => closeWelcomeCurtain(false));
+            openInvitationBtn.addEventListener('click', closeWelcomeCurtain);
         }
 
         // ==================================================================
@@ -902,14 +990,22 @@
         }
 
         // ==================================================================
-        // Lightbox Function
+        // Lightbox Function (Immersive Gallery + Swipe + Counter)
         // ==================================================================
         let currentImageIndex = 0;
-        const carouselImages = [];
+        const carouselSlides = [];
+        const lightboxModalEl = document.getElementById('lightboxModal');
+        const lightboxSwipeZone = document.getElementById('lightboxSwipeZone');
 
         document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.carousel-item img').forEach((img) => {
-                carouselImages.push(img.src);
+            document.querySelectorAll('#storyCarousel .carousel-item').forEach((item) => {
+                const img = item.querySelector('img');
+                if (img) {
+                    carouselSlides.push({
+                        src: img.src,
+                        caption: item.dataset.caption || img.alt || 'Nuestros Recuerdos'
+                    });
+                }
             });
         });
 
@@ -917,35 +1013,77 @@
             const img = element.querySelector('img');
             if (img) {
                 const src = img.src;
-                currentImageIndex = Math.max(0, carouselImages.indexOf(src));
-                updateLightboxImage();
+                const foundIdx = carouselSlides.findIndex(slide => slide.src === src);
+                currentImageIndex = Math.max(0, foundIdx);
+                updateLightboxImage(false);
 
-                const lightboxModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('lightboxModal'));
+                const lightboxModal = bootstrap.Modal.getOrCreateInstance(lightboxModalEl);
                 lightboxModal.show();
             }
         }
 
         function navigateLightbox(direction) {
-            if (!carouselImages.length) return;
+            if (!carouselSlides.length) return;
             currentImageIndex += direction;
-            if (currentImageIndex >= carouselImages.length) {
+            if (currentImageIndex >= carouselSlides.length) {
                 currentImageIndex = 0;
             } else if (currentImageIndex < 0) {
-                currentImageIndex = carouselImages.length - 1;
+                currentImageIndex = carouselSlides.length - 1;
             }
-            updateLightboxImage();
+            updateLightboxImage(true);
         }
 
-        function updateLightboxImage() {
+        function updateLightboxImage(animate = false) {
             const lightboxImage = document.getElementById('lightboxImage');
-            if (lightboxImage && carouselImages[currentImageIndex]) {
-                lightboxImage.src = carouselImages[currentImageIndex];
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const slide = carouselSlides[currentImageIndex];
+            if (!lightboxImage || !slide) return;
+
+            if (lightboxCounter) {
+                lightboxCounter.textContent = `${currentImageIndex + 1} / ${carouselSlides.length}`;
             }
+            if (lightboxCaption) {
+                lightboxCaption.textContent = slide.caption;
+            }
+
+            if (animate && !prefersReducedMotion) {
+                lightboxImage.classList.add('is-switching');
+                setTimeout(() => {
+                    lightboxImage.src = slide.src;
+                    lightboxImage.alt = slide.caption;
+                    lightboxImage.classList.remove('is-switching');
+                }, 140);
+            } else {
+                lightboxImage.src = slide.src;
+                lightboxImage.alt = slide.caption;
+            }
+        }
+
+        if (lightboxModalEl) {
+            lightboxModalEl.addEventListener('show.bs.modal', () => {
+                document.body.classList.add('lightbox-open');
+            });
+            lightboxModalEl.addEventListener('hidden.bs.modal', () => {
+                document.body.classList.remove('lightbox-open');
+            });
+        }
+
+        if (lightboxSwipeZone) {
+            let touchStartX = 0;
+            lightboxSwipeZone.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            lightboxSwipeZone.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(diff) > 42) {
+                    navigateLightbox(diff < 0 ? 1 : -1);
+                }
+            }, { passive: true });
         }
 
         document.addEventListener('keydown', (e) => {
-            const lightboxEl = document.getElementById('lightboxModal');
-            if (lightboxEl && lightboxEl.classList.contains('show')) {
+            if (lightboxModalEl && lightboxModalEl.classList.contains('show')) {
                 if (e.key === 'ArrowLeft') navigateLightbox(-1);
                 if (e.key === 'ArrowRight') navigateLightbox(1);
             }

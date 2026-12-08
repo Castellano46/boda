@@ -23,19 +23,49 @@
 <!-- Image Lightbox Modal -->
 <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
-        <div class="modal-content bg-transparent border-0 shadow-none">
-            <div class="modal-body p-0 text-center position-relative d-flex align-items-center justify-content-center">
-                <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-3"
-                    data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                <button type="button" class="lightbox-nav-btn position-absolute start-0 ms-2 z-3"
-                    onclick="navigateLightbox(-1)" aria-label="Foto anterior">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <img src="" id="lightboxImage" alt="Vista ampliada" class="img-fluid rounded-4 shadow-lg" style="max-height: 88vh;">
-                <button type="button" class="lightbox-nav-btn position-absolute end-0 me-2 z-3"
-                    onclick="navigateLightbox(1)" aria-label="Foto siguiente">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
+        <div class="modal-content border-0 shadow-none">
+            <div class="modal-body p-2 p-md-3">
+                <div class="lightbox-shell">
+                    <div class="lightbox-topbar">
+                        <div class="lightbox-meta">
+                            <span class="lightbox-counter" id="lightboxCounter">1 / 6</span>
+                            <span class="lightbox-caption" id="lightboxCaption">Nuestros Recuerdos</span>
+                        </div>
+                        <button type="button" class="lightbox-close-btn" data-bs-dismiss="modal"
+                            aria-label="Cerrar galería">
+                            <i class="fas fa-times"></i>
+                            <span>Cerrar</span>
+                        </button>
+                    </div>
+
+                    <div class="lightbox-stage">
+                        <button type="button" class="lightbox-nav-btn lightbox-nav-desktop"
+                            onclick="navigateLightbox(-1)" aria-label="Foto anterior">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+
+                        <div class="lightbox-image-frame" id="lightboxSwipeZone">
+                            <img src="" id="lightboxImage" alt="Vista ampliada">
+                        </div>
+
+                        <button type="button" class="lightbox-nav-btn lightbox-nav-desktop"
+                            onclick="navigateLightbox(1)" aria-label="Foto siguiente">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="lightbox-mobile-bar">
+                        <button type="button" class="lightbox-nav-btn" onclick="navigateLightbox(-1)"
+                            aria-label="Foto anterior">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="lightbox-mobile-hint">Desliza o navega</span>
+                        <button type="button" class="lightbox-nav-btn" onclick="navigateLightbox(1)"
+                            aria-label="Foto siguiente">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

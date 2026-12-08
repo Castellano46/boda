@@ -1088,57 +1088,75 @@ section {
 
 .carousel-overlay-pill {
     position: absolute;
-    bottom: 1.25rem;
-    right: 1.25rem;
+    top: 1rem;
+    right: 1rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.55rem 1.05rem;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
     border-radius: var(--radius-pill);
-    background: rgba(33, 29, 26, 0.72);
+    background: rgba(25, 21, 18, 0.72);
     color: #fffaf3;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
+    font-weight: 500;
     letter-spacing: 0.08em;
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(229, 203, 168, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(229, 203, 168, 0.4);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     transition: var(--transition);
+    z-index: 3;
 }
 
 .carousel-item:hover .carousel-overlay-pill {
     background: var(--color-velvet);
+    border-color: var(--color-accent-light);
     transform: translateY(-2px);
 }
 
 .carousel-control-prev,
 .carousel-control-next {
-    width: 52px;
-    height: 52px;
-    top: 50%;
+    width: 46px;
+    height: 46px;
+    top: calc(50% - 18px);
     transform: translateY(-50%);
-    margin: 0 1rem;
+    margin: 0 0.9rem;
     border-radius: 50%;
-    background: rgba(33, 29, 26, 0.55);
-    backdrop-filter: blur(8px);
+    background: rgba(25, 21, 18, 0.52);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(229, 203, 168, 0.4);
-    opacity: 0.9;
+    opacity: 0.92;
     transition: var(--transition);
 }
 
 .carousel-control-prev:hover,
 .carousel-control-next:hover {
     background: var(--color-accent-dark);
+    border-color: var(--color-accent-light);
     opacity: 1;
 }
 
-.carousel-indicators [data-bs-target] {
-    width: 28px;
-    height: 4px;
-    border-radius: 4px;
-    background-color: rgba(255, 250, 242, 0.7);
+/* Place indicators cleanly below the image so they never collide with controls */
+#storyCarousel .carousel-indicators {
+    position: static;
+    margin: 0.95rem auto 0.2rem;
+    gap: 0.4rem;
 }
 
-.carousel-indicators .active {
-    background-color: var(--color-accent-light);
+#storyCarousel .carousel-indicators [data-bs-target] {
+    width: 24px;
+    height: 4px;
+    border-radius: 4px;
+    margin: 0;
+    background-color: rgba(154, 110, 65, 0.28);
+    border: none;
+    transition: width 0.35s var(--ease-luxury), background-color 0.35s ease;
+}
+
+#storyCarousel .carousel-indicators .active {
+    width: 38px;
+    background-color: var(--color-accent-dark);
 }
 
 .gallery-hint {
@@ -1846,29 +1864,174 @@ footer::before {
     font-size: 0.85rem;
 }
 
-/* Lightbox Controls */
+/* ==========================================================================
+   Immersive Lightbox Modal
+   ========================================================================== */
+body.lightbox-open .modal-backdrop.show {
+    opacity: 0;
+}
+
+#lightboxModal {
+    background: radial-gradient(circle at 50% 45%, rgba(36, 30, 26, 0.78) 0%, rgba(14, 11, 10, 0.94) 100%);
+    backdrop-filter: blur(22px) saturate(115%);
+    -webkit-backdrop-filter: blur(22px) saturate(115%);
+}
+
+#lightboxModal .modal-dialog {
+    max-width: min(94vw, 1120px);
+    margin: 0.75rem auto;
+}
+
 #lightboxModal .modal-content {
     background: transparent;
 }
 
+.lightbox-shell {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lightbox-topbar {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 0.25rem;
+}
+
+.lightbox-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.lightbox-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 250, 243, 0.1);
+    border: 1px solid rgba(229, 203, 168, 0.3);
+    color: var(--color-accent-light);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    flex-shrink: 0;
+}
+
+.lightbox-caption {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: rgba(255, 250, 243, 0.92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lightbox-close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 44px;
+    padding: 0 1.15rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 250, 243, 0.1);
+    border: 1px solid rgba(229, 203, 168, 0.38);
+    color: #fffaf3;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.lightbox-close-btn:hover {
+    background: var(--gradient-gold);
+    border-color: transparent;
+    color: #fffdf9;
+    transform: translateY(-1px);
+}
+
+.lightbox-stage {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.lightbox-image-frame {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 250, 243, 0.05);
+    border: 1px solid rgba(229, 203, 168, 0.28);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.58);
+    overflow: hidden;
+    max-width: 100%;
+}
+
+#lightboxImage {
+    display: block;
+    max-height: 76vh;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: calc(var(--radius-lg) - 6px);
+    transition: opacity 0.28s ease, transform 0.35s var(--ease-luxury);
+}
+
+#lightboxImage.is-switching {
+    opacity: 0.35;
+    transform: scale(0.985);
+}
+
 .lightbox-nav-btn {
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
-    background: rgba(33, 29, 26, 0.68);
-    border: 1px solid rgba(229, 203, 168, 0.45);
+    background: rgba(255, 250, 243, 0.1);
+    border: 1px solid rgba(229, 203, 168, 0.42);
     color: #fffaf3;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
-    backdrop-filter: blur(8px);
+    font-size: 1rem;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     transition: var(--transition);
+    flex-shrink: 0;
 }
 
 .lightbox-nav-btn:hover {
-    background: var(--color-accent-dark);
-    color: #fff;
+    background: var(--gradient-gold);
+    border-color: transparent;
+    color: #fffdf9;
+    transform: scale(1.06);
+}
+
+.lightbox-mobile-bar {
+    display: none;
 }
 
 /* Thank You Celebration Overlay */
@@ -2143,16 +2306,75 @@ footer::before {
 
     .carousel-control-prev,
     .carousel-control-next {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
+        top: calc(50% - 16px);
         margin: 0 0.5rem;
     }
 
     .carousel-overlay-pill {
-        bottom: 0.75rem;
-        right: 0.75rem;
+        top: 0.7rem;
+        right: 0.7rem;
         font-size: 0.7rem;
-        padding: 0.4rem 0.8rem;
+        padding: 0.4rem 0.78rem;
+    }
+
+    /* Mobile Lightbox Layout */
+    .lightbox-topbar {
+        padding: 0;
+    }
+
+    .lightbox-caption {
+        font-size: 1.05rem;
+    }
+
+    .lightbox-close-btn span {
+        display: none;
+    }
+
+    .lightbox-close-btn {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .lightbox-stage .lightbox-nav-desktop {
+        display: none;
+    }
+
+    .lightbox-image-frame {
+        padding: 0.35rem;
+        border-radius: var(--radius-md);
+    }
+
+    #lightboxImage {
+        max-height: 64vh;
+        border-radius: calc(var(--radius-md) - 4px);
+    }
+
+    .lightbox-mobile-bar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.1rem;
+        padding: 0.4rem 0.6rem;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 250, 243, 0.08);
+        border: 1px solid rgba(229, 203, 168, 0.25);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .lightbox-mobile-bar .lightbox-nav-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .lightbox-mobile-hint {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 250, 243, 0.72);
     }
 
     /* Mobile Details */
